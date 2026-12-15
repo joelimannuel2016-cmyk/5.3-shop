@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5.3 Shop</title>
+<meta name="claude:search" content="Halaman toko online bernama 5.3 Shop. Pengunjung memasukkan kode akses untuk membuka tombol gabung grup WhatsApp, lalu bisa mengetik teks jualan dan mengatur font, warna, dan ukuran teks dengan pratinjau langsung. Mirip halaman undangan komunitas penjual dengan alat pembuat teks promosi.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=Pacifico&family=Playfair+Display:wght@700&family=Bebas+Neue&family=Lobster&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ff;--surface:#ffffff;--ink:#1d1633;--muted:#6a6385;--brand:#5b2eff;--brand-ink:#ffffff;--line:#ddd6f5;--ok:#0f8a4f;--err:#c62828;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15112a;--surface:#1f1a3a;--ink:#f1edff;--muted:#a79fcb;--brand:#8c6bff;--brand-ink:#14102a;--line:#363058;--ok:#4cd98c;--err:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15112a;--surface:#1f1a3a;--ink:#f1edff;--muted:#a79fcb;--brand:#8c6bff;--brand-ink:#14102a;--line:#363058;--ok:#4cd98c;--err:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:28px 18px 56px}
+h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(2.6rem,10vw,4.2rem);line-height:1;margin:0 0 10px;letter-spacing:-.02em}
+h1 span{color:var(--brand)}
+h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.3rem;margin:0 0 6px}
+p{margin:0 0 14px}
+.sub{color:var(--muted);max-width:46ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:22px}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a.btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 150px}
+button,a.btn{font:inherit;font-weight:700;background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;padding:12px 18px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+#msg{min-height:1.4em;margin:10px 0 0;font-weight:700}
+#msg.err{color:var(--err)}#msg.ok{color:var(--ok)}
+#unlocked{display:none}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:14px 0}
+.grid .full{grid-column:1/-1}
+input[type=color]{width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:3px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--brand)}
+#preview{min-height:120px;border:1.5px dashed var(--line);border-radius:12px;padding:16px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>5.3 <span>Shop</span></h1>
+
+<section class="card" id="gate">
+<h2>Masukkan kode akses</h2>
+<label for="code">Kode</label>
+<div class="row">
+<input type="text" id="code" placeholder="Contoh: 53S-XXXX" autocomplete="off" autocapitalize="characters" maxlength="12">
+<button id="check" type="button" style="flex:0 0 auto">Buka akses</button>
+</div>
+<p id="msg" role="status" aria-live="polite"></p>
+</section>
+
+<div id="unlocked">
+<section class="card">
+<h2>Kode benar. Silakan gabung grup</h2>
+<p>Tekan tombol di bawah, lalu minta gabung di WhatsApp.</p>
+<a class="btn" id="wa" href="https://chat.whatsapp.com/CwxBEj8qJin3rcZydn4Azs?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Gabung grup WhatsApp</a>
+</section>
+
+<section class="card">
+<h2>Tulis teks jualan</h2>
+<label for="txt">Teks jualan</label>
+<textarea id="txt" placeholder="Contoh: Sepatu sneakers baru, size 40–43. Ready stock, kirim hari ini!"></textarea>
+<div class="grid">
+<div class="full"><label for="size">Ukuran: <span id="sv">28</span> px</label><input type="range" id="size" min="14" max="64" value="28"></div>
+</div>
+<label>Pratinjau</label>
+<div id="preview" aria-live="polite">Teks jualanmu muncul di sini.</div>
+<div class="actions">
+<button type="button" id="send">Kirim teks ke penjual</button>
+<button type="button" class="ghost" id="clear">Kosongkan</button>
+</div>
+</section>
+</div>
+</main>
+<script>
+(function(){
+var CODES=["53S-K7M2","53S-R9QX","53S-B4TN","53S-H8WZ","53S-C3VD","53S-Y6PL","53S-J2FG","53S-N5XA","53S-D9KE","53S-T7UB","53S-W4HM","53S-Q8RC","53S-L3ZS","53S-V6YJ","53S-G2DN","53S-X9TP","53S-M5BW","53S-F7KQ","53S-A4LE","53S-Z8CH","53S-P3GV","53S-U6NR","53S-S9XD","53S-E2MY","53S-K5TJ","53S-R7WB","53S-H4QA","53S-C8ZL","53S-Y3FU","53S-N9PE"];
+var $=function(i){return document.getElementById(i)};
+var msg=$("msg");
+function say(t,c){msg.textContent=t;msg.className=c||""}
+function unlock(){$("gate").style.display="none";$("unlocked").style.display="block"}
+function check(){
+var v=$("code").value.trim().toUpperCase();
+if(!v){say("Isi kode dulu.","err");return}
+if(CODES.indexOf(v)<0){say("Kode tidak dikenali. Cek lagi huruf dan angkanya.","err");return}
+say("Kode benar.","ok");unlock();
+}
+$("check").addEventListener("click",check);
+$("code").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check()}});
+var p=$("preview");
+function render(){
+p.textContent=$("txt").value||"Teks jualanmu muncul di sini.";
+p.style.fontSize=$("size").value+"px";
+$("sv").textContent=$("size").value;
+}
+["txt","size"].forEach(function(i){$(i).addEventListener("input",render)});
+$("clear").addEventListener("click",function(){$("txt").value="";render()});
+$("send").addEventListener("click",function(){
+var t=$("txt").value.trim();
+if(!t){p.textContent="Ketik teks jualan dulu.";return}
+window.open("https://wa.me/6281549233352?text="+encodeURIComponent(t),"_blank","noopener");
+});
+render();
+})();
+</script>
+</body>
+</html>
